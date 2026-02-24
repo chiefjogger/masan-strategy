@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --color-masan-green: #00614a;
+  --color-masan-dark: #003d2e;
+  --color-masan-light: #e8f5f0;
+  --color-accent-gold: #c5a44e;
+  --color-accent-red: #dc2626;
+  --color-accent-blue: #2563eb;
+  --color-chart-1: #00614a;
+  --color-chart-2: #c5a44e;
+  --color-chart-3: #2563eb;
+  --color-chart-4: #dc2626;
+  --color-chart-5: #7c3aed;
+  --color-chart-6: #059669;
+  --color-slide-bg: #050810;
+  --color-slide-card: #0f172a;
+  --color-slide-border: #1e293b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: #050810;
+}
+
+body {
+  background: transparent;
+  color: white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+/* ── Glass Morphism ─────────────────────────────────── */
+
+.glass-nav {
+  background: rgba(8, 12, 24, 0.55);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/*
+  Auto-glass: target existing Tailwind patterns across all slides
+  so we get glass morphism everywhere without rewriting components.
+*/
+
+[class*="bg-slate-800\/50"],
+[class*="bg-slate-800/50"] {
+  background: rgba(15, 23, 42, 0.3) !important;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+    0 4px 30px rgba(0, 0, 0, 0.25);
+}
+
+[class*="bg-slate-900\/50"],
+[class*="bg-slate-900/50"] {
+  background: rgba(8, 12, 24, 0.45) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Green accent glass */
+[class*="from-masan-green\/20"],
+[class*="from-masan-green/20"],
+[class*="from-emerald-900\/30"],
+[class*="from-emerald-900/30"],
+[class*="from-masan-green\/10"],
+[class*="from-masan-green/10"] {
+  background: rgba(0, 97, 74, 0.1) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-color: rgba(0, 200, 138, 0.12) !important;
+  box-shadow: 0 0 40px rgba(0, 200, 138, 0.04), 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Blue accent glass */
+[class*="from-blue-900\/20"],
+[class*="from-blue-900/20"] {
+  background: rgba(37, 99, 235, 0.07) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-color: rgba(37, 99, 235, 0.15) !important;
+  box-shadow: 0 0 40px rgba(37, 99, 235, 0.04);
+}
+
+/* Purple accent glass */
+[class*="from-purple-900\/20"],
+[class*="from-purple-900/20"] {
+  background: rgba(124, 58, 237, 0.07) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-color: rgba(124, 58, 237, 0.15) !important;
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.04);
+}
+
+/* Gold accent glass */
+[class*="from-yellow-900\/20"],
+[class*="from-yellow-900/20"] {
+  background: rgba(197, 164, 78, 0.07) !important;
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-color: rgba(197, 164, 78, 0.15) !important;
+  box-shadow: 0 0 40px rgba(197, 164, 78, 0.04);
+}
+
+/* Yellow warning callout */
+[class*="bg-yellow-900\/20"] {
+  background: rgba(245, 158, 11, 0.07) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(245, 158, 11, 0.2) !important;
+}
+
+/* CTA gradient card */
+[class*="from-masan-green"][class*="to-masan-dark"] {
+  background: linear-gradient(135deg, rgba(0, 97, 74, 0.5), rgba(0, 61, 46, 0.3)) !important;
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(0, 200, 138, 0.15) !important;
+  box-shadow: 0 0 80px rgba(0, 200, 138, 0.06), 0 0 0 1px rgba(0, 200, 138, 0.08) inset;
+}
+
+/* ── Glow Effects ───────────────────────────────────── */
+
+.text-masan-green { text-shadow: 0 0 14px rgba(0, 200, 138, 0.2); }
+.text-emerald-400 { text-shadow: 0 0 18px rgba(52, 211, 153, 0.25); }
+.text-accent-blue { text-shadow: 0 0 14px rgba(37, 99, 235, 0.2); }
+.text-accent-gold { text-shadow: 0 0 14px rgba(197, 164, 78, 0.2); }
+
+/* Badge glow */
+[class*="bg-emerald-900\/50"] { box-shadow: 0 0 12px rgba(0, 200, 138, 0.1); }
+[class*="bg-blue-900\/50"] { box-shadow: 0 0 12px rgba(37, 99, 235, 0.1); }
+[class*="bg-purple-900\/50"] { box-shadow: 0 0 12px rgba(124, 58, 237, 0.1); }
+[class*="bg-yellow-900\/50"] { box-shadow: 0 0 12px rgba(197, 164, 78, 0.1); }
+[class*="bg-red-900\/50"] { box-shadow: 0 0 12px rgba(220, 38, 38, 0.1); }
+
+/* ── Typography ─────────────────────────────────────── */
+h1, h2 { letter-spacing: -0.02em; }
+.text-5xl, .text-6xl, .text-7xl { letter-spacing: -0.03em; }
+
+/* ── Recharts Tooltip glass ─────────────────────────── */
+.recharts-tooltip-wrapper > div {
+  background: rgba(8, 12, 24, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  border-radius: 12px !important;
+}
+
+/* ── Selection ──────────────────────────────────────── */
+::selection {
+  background: rgba(0, 200, 138, 0.2);
+  color: white;
+}
