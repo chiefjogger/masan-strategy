@@ -68,7 +68,7 @@ export default function App() {
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Top nav — frosted glass */}
         <nav className="fixed top-0 left-0 right-0 z-50 glass-nav">
-          <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+          <div className="px-5 lg:px-8 py-2.5 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-masan-green flex items-center justify-center font-bold text-sm text-white shadow-lg shadow-emerald-500/20">M</div>
               <span className="text-sm font-medium text-white/40 tracking-wider uppercase">Masan Group | Strategic Initiative Memo</span>
@@ -104,7 +104,7 @@ export default function App() {
         </nav>
 
         {/* Slide content with animated transitions */}
-        <main className="flex-1 pt-16 pb-20 overflow-y-auto">
+        <main className="flex-1 overflow-y-auto" style={{ paddingTop: 48, paddingBottom: 44 }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
@@ -116,7 +116,7 @@ export default function App() {
                 duration: 0.55,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="max-w-7xl mx-auto px-6 lg:px-8 py-8"
+              className="w-full px-5 lg:px-8 py-4"
             >
               <SlideComponent />
             </motion.div>
@@ -125,7 +125,7 @@ export default function App() {
 
         {/* Bottom nav — frosted glass */}
         <footer className="fixed bottom-0 left-0 right-0 z-50 glass-nav">
-          <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+          <div className="px-5 lg:px-8 py-2 flex items-center justify-between">
             <button
               onClick={goPrev}
               disabled={currentSlide === 0}
